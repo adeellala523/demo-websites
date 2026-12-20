@@ -27,6 +27,14 @@ h1{font-size:clamp(34px,10vw,52px);line-height:1.6;background:linear-gradient(90
 .giftbox{font-size:110px;line-height:1.25;cursor:pointer;display:inline-block;animation:bounce 1.2s ease-in-out infinite;filter:drop-shadow(0 10px 24px rgba(255,215,106,.45));background:none;border:0}
 @keyframes bounce{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-14px) rotate(3deg)}}
 .gifthint{font-size:20px;color:#ffd76a}
+.giftbox.locked{filter:grayscale(.55) drop-shadow(0 6px 14px rgba(0,0,0,.5));opacity:.85}
+.giftbox.unlocked{filter:drop-shadow(0 0 34px rgba(255,215,106,.95))}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-7px)}75%{transform:translateX(7px)}}
+.giftbox.shake{animation:shake .35s ease 2}
+.lockmsg{font-size:18px;color:#e8ebff;margin:6px 4px}
+.bar{height:22px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);border-radius:999px;overflow:hidden;margin:10px 6px 4px;direction:ltr}
+.barfill{height:100%;width:0%;background:linear-gradient(90deg,#25d366,#ffd76a);border-radius:999px;transition:width .6s ease}
+.bartext{font-size:18px;color:#ffd76a;font-weight:700}
 #giftCard{display:none;background:linear-gradient(160deg,rgba(255,215,106,.22),rgba(255,138,194,.18));border:2px solid #ffd76a;border-radius:22px;padding:22px 18px;margin:16px 0}
 #giftCard.show{display:block;animation:pop .5s ease}
 @keyframes pop{from{transform:scale(.7);opacity:0}to{transform:scale(1);opacity:1}}
@@ -69,8 +77,12 @@ input:focus{border-color:#ffd76a}
   </div>
 
   <section id="gift">
-    <button class="giftbox" id="giftBtn" type="button" aria-label="تحفہ کھولیں">🎁</button>
-    <p class="gifthint" id="giftHint">👆 آپ کے لیے خاص تحفہ ہے، ڈبے پر دبائیں!</p>
+    <button class="giftbox locked" id="giftBtn" type="button" aria-label="تحفہ کھولیں">🎁</button>
+    <p class="gifthint" id="giftHint">🔒 تحفہ بند ہے!</p>
+    <p class="lockmsg" id="lockMsg">یہ تحفہ ایک خاص دعا ہے 🤲 اسے کھولنے کے لیے یہ مبارکباد <b>۵ دوستوں</b> کو واٹس ایپ پر بھیجیں۔ ہر شیئر پر نیچے والی پٹی بھرتی جائے گی، پٹی مکمل ہوتے ہی تحفہ کھل جائے گا 🎁</p>
+    <div class="bar" role="progressbar" aria-label="شیئر کی پیش رفت" aria-valuemin="0" aria-valuemax="5" aria-valuenow="0" id="shareBar"><div class="barfill" id="barFill"></div></div>
+    <p class="bartext" id="barText">۰ / ۵ دوستوں کو بھیجا</p>
+    <a class="btn wa shareBtn" id="shareGate" href="#" target="_blank" rel="noopener">واٹس ایپ پر دوست کو بھیجیں 💬</a>
     <div id="giftCard">
       <h2>🎆 نیا سال ۲۰۲۷ مبارک ہو 🎆</h2>
       <p id="giftMsg">یہ تحفہ دعاؤں کا ہے: اللہ آپ کو لمبی صحت والی زندگی دے، رزق میں برکت دے، ہر مشکل آسان کرے اور آپ کے گھر میں ہمیشہ خوشیاں رہیں۔ آمین 🤲✨</p>
@@ -83,7 +95,7 @@ input:focus{border-color:#ffd76a}
     <input id="name" maxlength="40" placeholder="اپنا نام لکھیں…" autocomplete="name">
     <button class="btn make" id="make" type="button">میری مبارکباد بنائیں ✨</button>
     <p id="preview"></p>
-    <a class="btn wa" id="share" href="#" target="_blank" rel="noopener">واٹس ایپ پر بھیجیں 💬</a>
+    <a class="btn wa shareBtn" id="share" href="#" target="_blank" rel="noopener">واٹس ایپ پر بھیجیں 💬</a>
     <button class="btn copy" id="copy" type="button">لنک کاپی کریں</button>
   </section>
 
@@ -127,7 +139,8 @@ input:focus{border-color:#ffd76a}
     var text="🎁 *نیا سال ۲۰۲۷ مبارک ہو* 🎆\n"+
       (n?n+" کی طرف سے آپ کے لیے نئے سال کا خاص تحفہ ہے":"آپ کے لیے نئے سال کا خاص تحفہ ہے")+
       " 🎁\nتحفے والا ڈبہ کھول کر دیکھیں، آپ کے لیے خاص دعا ہے 👇\n"+myLink();
-    share.href="https://wa.me/?text="+encodeURIComponent(text);
+    var wa="https://wa.me/?text="+encodeURIComponent(text);
+    share.href=wa;document.getElementById("shareGate").href=wa;
   }
   input.addEventListener("input",refresh);
   document.getElementById("make").addEventListener("click",function(){
@@ -143,12 +156,50 @@ input:focus{border-color:#ffd76a}
   });
   refresh();
 
-  // Gift reveal
+  // Share-to-unlock gate: gift opens after sharing with 5 friends.
+  // Note: a web page cannot verify actual WhatsApp sends, so each tap on a
+  // WhatsApp share button counts as one share (standard for these pages).
+  var NEED=5,KEY="ny2027shares",shares=0;
+  try{shares=Math.min(NEED,parseInt(localStorage.getItem(KEY)||"0",10)||0);}catch(e){}
+  var giftBtn=document.getElementById("giftBtn"),barFill=document.getElementById("barFill"),
+      barText=document.getElementById("barText"),shareBar=document.getElementById("shareBar"),
+      giftHint=document.getElementById("giftHint"),lockMsg=document.getElementById("lockMsg");
+  function urduNum(n){return String(n).replace(/[0-9]/g,function(d){return "۰۱۲۳۴۵۶۷۸۹"[d];});}
+  function paintGate(){
+    barFill.style.width=(shares/NEED*100)+"%";
+    shareBar.setAttribute("aria-valuenow",shares);
+    barText.textContent=urduNum(shares)+" / "+urduNum(NEED)+" دوستوں کو بھیجا";
+    if(shares>=NEED){
+      giftBtn.classList.remove("locked");giftBtn.classList.add("unlocked");
+      giftHint.textContent="🎉 پٹی مکمل ہو گئی! اب تحفے والے ڈبے پر دبائیں 👆";
+      lockMsg.textContent="مبارک ہو! آپ کا تحفہ کھلنے کے لیے تیار ہے 🎁";
+    }
+  }
+  paintGate();
+  function countShare(){
+    if(shares<NEED){
+      shares++;
+      try{localStorage.setItem(KEY,String(shares));}catch(e){}
+      paintGate();
+      if(shares>=NEED){burst(6);}
+      else{giftHint.textContent="🔒 ابھی "+urduNum(NEED-shares)+" دوست اور باقی ہیں!";}
+    }
+  }
+  var shareBtns=document.querySelectorAll(".shareBtn");
+  for(var i=0;i<shareBtns.length;i++){shareBtns[i].addEventListener("click",countShare);}
+
+  // Gift reveal (only after the gate is complete)
   var opened=false;
-  document.getElementById("giftBtn").addEventListener("click",function(){
+  giftBtn.addEventListener("click",function(){
+    if(shares<NEED){
+      giftBtn.classList.remove("shake");void giftBtn.offsetWidth;giftBtn.classList.add("shake");
+      giftHint.textContent="🔒 پہلے "+urduNum(NEED-shares)+" دوستوں کو اور بھیجیں، پھر تحفہ کھلے گا 🎁";
+      document.getElementById("shareGate").scrollIntoView({behavior:"smooth",block:"center"});
+      return;
+    }
     var card=document.getElementById("giftCard");
     card.classList.add("show");
-    document.getElementById("giftHint").textContent="🎉 تحفہ کھل گیا! اب اپنے نام کی مبارکباد بنا کر آگے بھیجیں 👇";
+    giftHint.textContent="🎉 تحفہ کھل گیا! اب اپنے نام کی مبارکباد بنا کر آگے بھیجیں 👇";
     burst(opened?3:8);opened=true;
     card.scrollIntoView({behavior:"smooth",block:"center"});
   });
