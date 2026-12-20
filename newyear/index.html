@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>نیا سال ۲۰۲۷ مبارک — آپ کے لیے تحفہ 🎁</title>
+<title>نیا سال 2027 مبارک — آپ کے لیے تحفہ 🎁</title>
 <meta name="description" content="آپ کے لیے نئے سال کا خاص تحفہ ہے — تحفے والا ڈبہ کھول کر دیکھیں اور اپنے نام کی مبارکباد بنا کر واٹس ایپ پر بھیجیں۔">
-<meta property="og:title" content="🎁 نیا سال ۲۰۲۷ مبارک ہو">
+<meta property="og:title" content="🎁 نیا سال 2027 مبارک ہو">
 <meta property="og:description" content="آپ کے لیے نئے سال کا خاص تحفہ ہے — کھول کر دیکھیں!">
 <meta property="og:type" content="website">
 <meta name="theme-color" content="#0b1026">
@@ -79,12 +79,12 @@ input:focus{border-color:#ffd76a}
   <section id="gift">
     <button class="giftbox locked" id="giftBtn" type="button" aria-label="تحفہ کھولیں">🎁</button>
     <p class="gifthint" id="giftHint">🔒 تحفہ بند ہے!</p>
-    <p class="lockmsg" id="lockMsg">یہ تحفہ ایک خاص دعا ہے 🤲 اسے کھولنے کے لیے یہ مبارکباد <b>۵ دوستوں</b> کو واٹس ایپ پر بھیجیں۔ ہر شیئر پر نیچے والی پٹی بھرتی جائے گی، پٹی مکمل ہوتے ہی تحفہ کھل جائے گا 🎁</p>
+    <p class="lockmsg" id="lockMsg">یہ تحفہ ایک خاص دعا ہے 🤲 اسے کھولنے کے لیے یہ مبارکباد <b>5 دوستوں</b> کو واٹس ایپ پر بھیجیں۔ ہر شیئر پر نیچے والی پٹی بھرتی جائے گی، پٹی مکمل ہوتے ہی تحفہ کھل جائے گا 🎁</p>
     <div class="bar" role="progressbar" aria-label="شیئر کی پیش رفت" aria-valuemin="0" aria-valuemax="5" aria-valuenow="0" id="shareBar"><div class="barfill" id="barFill"></div></div>
-    <p class="bartext" id="barText">۰ / ۵ دوستوں کو بھیجا</p>
+    <p class="bartext" id="barText"><span dir="ltr">0 / 5</span> دوستوں کو بھیجا</p>
     <a class="btn wa shareBtn" id="shareGate" href="#" target="_blank" rel="noopener">واٹس ایپ پر دوست کو بھیجیں 💬</a>
     <div id="giftCard">
-      <h2>🎆 نیا سال ۲۰۲۷ مبارک ہو 🎆</h2>
+      <h2>🎆 نیا سال 2027 مبارک ہو 🎆</h2>
       <p id="giftMsg">یہ تحفہ دعاؤں کا ہے: اللہ آپ کو لمبی صحت والی زندگی دے، رزق میں برکت دے، ہر مشکل آسان کرے اور آپ کے گھر میں ہمیشہ خوشیاں رہیں۔ آمین 🤲✨</p>
     </div>
   </section>
@@ -123,7 +123,7 @@ input:focus{border-color:#ffd76a}
   var fromEl=document.getElementById("from");
   if(sender){
     fromEl.textContent="✨ "+sender+" کی طرف سے آپ کے لیے ✨";
-    document.title=sender+" کی طرف سے نیا سال ۲۰۲۷ مبارک 🎁";
+    document.title=sender+" کی طرف سے نیا سال 2027 مبارک 🎁";
     document.getElementById("giftMsg").textContent=sender+" کی طرف سے یہ تحفہ دعاؤں کا ہے: اللہ آپ کو لمبی صحت والی زندگی دے، رزق میں برکت دے، ہر مشکل آسان کرے اور آپ کے گھر میں ہمیشہ خوشیاں رہیں۔ آمین 🤲✨";
   }
   var input=document.getElementById("name"),preview=document.getElementById("preview"),
@@ -136,7 +136,7 @@ input:focus{border-color:#ffd76a}
   function refresh(){
     var n=input.value.trim();
     preview.textContent=n?("✨ "+n+" کی طرف سے نیا سال مبارک ✨"):"";
-    var text="🎁 *نیا سال ۲۰۲۷ مبارک ہو* 🎆\n"+
+    var text="🎁 *نیا سال 2027 مبارک ہو* 🎆\n"+
       (n?n+" کی طرف سے آپ کے لیے نئے سال کا خاص تحفہ ہے":"آپ کے لیے نئے سال کا خاص تحفہ ہے")+
       " 🎁\nتحفے والا ڈبہ کھول کر دیکھیں، آپ کے لیے خاص دعا ہے 👇\n"+myLink();
     var wa="https://wa.me/?text="+encodeURIComponent(text);
@@ -164,11 +164,11 @@ input:focus{border-color:#ffd76a}
   var giftBtn=document.getElementById("giftBtn"),barFill=document.getElementById("barFill"),
       barText=document.getElementById("barText"),shareBar=document.getElementById("shareBar"),
       giftHint=document.getElementById("giftHint"),lockMsg=document.getElementById("lockMsg");
-  function urduNum(n){return String(n).replace(/[0-9]/g,function(d){return "۰۱۲۳۴۵۶۷۸۹"[d];});}
+  function urduNum(n){return String(n);} // counting in English digits per Adeel
   function paintGate(){
     barFill.style.width=(shares/NEED*100)+"%";
     shareBar.setAttribute("aria-valuenow",shares);
-    barText.textContent=urduNum(shares)+" / "+urduNum(NEED)+" دوستوں کو بھیجا";
+    barText.innerHTML='<span dir="ltr">'+shares+" / "+NEED+"</span> دوستوں کو بھیجا";
     if(shares>=NEED){
       giftBtn.classList.remove("locked");giftBtn.classList.add("unlocked");
       giftHint.textContent="🎉 پٹی مکمل ہو گئی! اب تحفے والے ڈبے پر دبائیں 👆";
