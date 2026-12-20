@@ -79,7 +79,7 @@ input:focus{border-color:#ffd76a}
   <section id="gift">
     <button class="giftbox locked" id="giftBtn" type="button" aria-label="تحفہ کھولیں">🎁</button>
     <p class="gifthint" id="giftHint">🔒 تحفہ بند ہے!</p>
-    <p class="lockmsg" id="lockMsg">یہ تحفہ ایک خاص دعا ہے 🤲 اسے کھولنے کے لیے یہ مبارکباد <b>5 دوستوں</b> کو واٹس ایپ پر بھیجیں۔ ہر شیئر پر نیچے والی پٹی بھرتی جائے گی، پٹی مکمل ہوتے ہی تحفہ کھل جائے گا 🎁</p>
+    <p class="lockmsg" id="lockMsg"><b style="font-size:1.25em">🎁 خاص گفٹ ہے</b><br>کھولنے کے لیے <b>5 دوستوں</b> کو شیئر کریں</p>
     <div class="bar" role="progressbar" aria-label="شیئر کی پیش رفت" aria-valuemin="0" aria-valuemax="5" aria-valuenow="0" id="shareBar"><div class="barfill" id="barFill"></div></div>
     <p class="bartext" id="barText"><span dir="ltr">0 / 5</span> دوستوں کو بھیجا</p>
     <a class="btn wa shareBtn" id="shareGate" href="#" target="_blank" rel="noopener">واٹس ایپ پر دوست کو بھیجیں 💬</a>
@@ -138,7 +138,7 @@ input:focus{border-color:#ffd76a}
     preview.textContent=n?("✨ "+n+" کی طرف سے نیا سال مبارک ✨"):"";
     var text="🎁 *نیا سال 2027 مبارک ہو* 🎆\n"+
       (n?n+" کی طرف سے آپ کے لیے نئے سال کا خاص تحفہ ہے":"آپ کے لیے نئے سال کا خاص تحفہ ہے")+
-      " 🎁\nتحفے والا ڈبہ کھول کر دیکھیں، آپ کے لیے خاص دعا ہے 👇\n"+myLink();
+      " 🎁\nتحفے والا ڈبہ کھول کر دیکھیں، آپ کے لیے خاص گفٹ ہے 👇\n"+myLink();
     var wa="https://wa.me/?text="+encodeURIComponent(text);
     share.href=wa;document.getElementById("shareGate").href=wa;
   }
