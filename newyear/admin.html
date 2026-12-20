@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="ur" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>New Year 2027 — Admin Stats</title>
+<style>
+body{font-family:system-ui,sans-serif;background:#0b1026;color:#fff;margin:0;padding:20px;text-align:center}
+h1{color:#ffd76a;font-size:22px}
+.card{background:#171d3d;border:1px solid #ffd76a55;border-radius:16px;padding:18px;margin:14px auto;max-width:420px}
+.num{font-size:44px;font-weight:800;color:#ffd76a;direction:ltr}
+.lbl{font-size:16px;margin-top:4px}
+.small{font-size:13px;color:#c9cdf5;line-height:1.7}
+input{font-size:18px;padding:10px;border-radius:10px;border:1px solid #ffd76a;background:#0b1026;color:#fff;text-align:center;width:200px}
+button{font-size:17px;padding:10px 26px;border-radius:10px;border:0;background:#ffd76a;color:#221a00;font-weight:700;margin-top:12px}
+table{margin:10px auto;border-collapse:collapse;direction:ltr}
+td,th{padding:5px 14px;border-bottom:1px solid #ffffff22;font-size:15px}
+</style>
+</head>
+<body>
+<h1>🎆 نیا سال 2027 — ایڈمن</h1>
+<div id="lock" class="card">
+  <div class="lbl">پاس ورڈ لکھیں</div>
+  <input id="pw" type="password" dir="ltr" autocomplete="off"><br>
+  <button onclick="unlock()">کھولیں</button>
+  <div id="err" class="small"></div>
+</div>
+<div id="stats" style="display:none">
+  <div class="card"><div class="num" id="live">…</div><div class="lbl">ابھی لائیو یوزر (تقریباً، آخری 5 منٹ)</div></div>
+  <div class="card"><div class="num" id="today">…</div><div class="lbl">آج کے وزٹ (کل کھلنے کی تعداد)</div>
+  <div class="num" id="todayU" style="font-size:30px">…</div><div class="lbl">آج کے الگ یوزر (تقریباً)</div></div>
+  <div class="card"><div class="num" id="d30">…</div><div class="lbl">30 دن میں کل وزٹ</div>
+  <div class="num" id="d30u" style="font-size:30px">…</div><div class="lbl">30 دن میں الگ یوزر (روز کے الگ یوزر کا جوڑ)</div></div>
+  <div class="card"><div class="lbl">روزانہ کی تفصیل</div><table id="tbl"><tr><th>Date</th><th>Visits</th><th>Users</th></tr></table></div>
+  <p class="small">نوٹ: لائیو نمبر آخری 5 منٹ میں آنے والے یوزر ہیں، اس لیے تقریبی ہے۔<br>
+  الگ یوزر فی براؤزر گنے جاتے ہیں؛ ایک ہی بندہ دوسرے دن آئے تو دوبارہ گنا جائے گا۔<br>
+  کوئی نام، نمبر یا ذاتی معلومات محفوظ نہیں ہوتی۔</p>
+  <button onclick="load()">🔄 دوبارہ چیک کریں</button>
+</div>
+<script>
+var NS='adeel-ny2027-9f3k7',B='https://abacus.jasoncameron.dev/get/'+NS+'/';
+function unlock(){
+  if(document.getElementById('pw').value===atob('YWRlZWwyMDI3')){
+    document.getElementById('lock').style.display='none';
+    document.getElementById('stats').style.display='block';
+    load();setInterval(load,60000);
+  }else{document.getElementById('err').textContent='غلط پاس ورڈ';}
+}
+function get(k){return fetch(B+k).then(function(r){return r.ok?r.json():{value:0};}).then(function(j){return j.value||0;}).catch(function(){return 0;});}
+function pktDay(off){var d=new Date(Date.now()+5*3600000-off*86400000);
+  return d.getUTCFullYear()+''+('0'+(d.getUTCMonth()+1)).slice(-2)+('0'+d.getUTCDate()).slice(-2);}
+function fmtDay(s){return s.slice(0,4)+'-'+s.slice(4,6)+'-'+s.slice(6,8);}
+function load(){
+  var w=Math.floor(Date.now()/300000);
+  Promise.all([get('w'+w),get('w'+(w-1))]).then(function(a){
+    document.getElementById('live').textContent=Math.max(a[0],a[1]);});
+  var days=[],jobs=[];
+  for(var i=0;i<30;i++){var day=pktDay(i);days.push(day);jobs.push(get('d'+day));jobs.push(get('u'+day));}
+  Promise.all(jobs).then(function(v){
+    var tv=0,tu=0,rows='<tr><th>Date</th><th>Visits</th><th>Users</th></tr>';
+    for(var i=0;i<30;i++){var dv=v[i*2],du=v[i*2+1];tv+=dv;tu+=du;
+      if(i===0){document.getElementById('today').textContent=dv;document.getElementById('todayU').textContent=du;}
+      if(dv>0||i<7)rows+='<tr><td>'+fmtDay(days[i])+'</td><td>'+dv+'</td><td>'+du+'</td></tr>';}
+    document.getElementById('d30').textContent=tv;
+    document.getElementById('d30u').textContent=tu;
+    document.getElementById('tbl').innerHTML=rows;
+  });
+}
+document.getElementById('pw').addEventListener('keydown',function(e){if(e.key==='Enter')unlock();});
+</script>
+</body>
+</html>
